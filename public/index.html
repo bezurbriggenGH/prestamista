@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prestamista</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5' fill='%23e8e8e3'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span>Prestamista</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="evaluar" role="tab">Evaluar</button>
+      <button class="tab" data-tab="cobros" role="tab">Cobros <span id="badge-cobros" class="badge hidden"></span></button>
+      <button class="tab" data-tab="prestamos" role="tab">Préstamos</button>
+      <button class="tab" data-tab="clientes" role="tab">Clientes <span id="badge-clientes" class="badge hidden"></span></button>
+      <button class="tab" data-tab="ajustes" role="tab">Ajustes</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= EVALUAR ================= -->
+    <section id="tab-evaluar" class="panel active">
+      <div class="grid-eval">
+        <form id="form-eval" class="col-form" autocomplete="off">
+          <fieldset>
+            <legend>Solicitante</legend>
+            <label class="field">
+              <span>CUIT / CUIL</span>
+              <div class="inline">
+                <input id="cuit" name="cuit" inputmode="numeric" placeholder="20-12345678-9" maxlength="13">
+                <button type="button" id="btn-bcra" class="btn">Consultar BCRA</button>
+              </div>
+              <small id="cuit-msg" class="hint"></small>
+            </label>
+            <div class="two">
+              <label class="field"><span>Nombre</span><input name="nombre" placeholder="Opcional"></label>
+              <label class="field"><span>Teléfono (WhatsApp)</span><input name="telefono" inputmode="tel" placeholder="11 2345 6789"></label>
+            </div>
+            <small id="cli-msg" class="hint"></small>
+          </fieldset>
+
+          <fieldset>
+            <legend>Préstamo</legend>
+            <div class="two">
+              <label class="field"><span>Monto solicitado</span><input name="monto" class="money" inputmode="numeric" placeholder="$ 0"></label>
+              <label class="field"><span>Plazo (meses)</span><input name="plazo" type="number" min="1" max="60" value="6"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ingresos</legend>
+            <div class="two">
+              <label class="field"><span>Ingreso neto mensual</span><input name="ingreso" class="money" inputmode="numeric" placeholder="$ 0"></label>
+              <label class="field"><span>Otras cuotas mensuales</span><input name="otrasCuotas" class="money" inputmode="numeric" placeholder="$ 0"></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Tipo de ingreso</span>
+                <select name="tipoIngreso">
+                  <option value="dependencia">Relación de dependencia</option>
+                  <option value="monotributo">Monotributo / autónomo</option>
+                  <option value="informal">Informal</option>
+                  <option value="sin">Sin ingresos demostrables</option>
+                </select>
+              </label>
+              <label class="field"><span>Antigüedad (meses)</span><input name="antiguedad" type="number" min="0" placeholder="—"></label>
+            </div>
+            <label class="check"><input type="checkbox" name="ingresoVerificado"><span>Vi comprobantes de ingresos (recibos, facturación, movimientos)</span></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Contexto</legend>
+            <div class="two">
+              <label class="field"><span>Historial con vos</span>
+                <select name="historialConmigo">
+                  <option value="nuevo">Primera vez</option>
+                  <option value="bien">Me pagó bien antes</option>
+                  <option value="atrasos">Se atrasó antes</option>
+                  <option value="nopago">No me pagó antes</option>
+                </select>
+              </label>
+              <label class="field"><span>Relación</span>
+                <select name="relacion">
+                  <option value="conocido">Conocido / cliente</option>
+                  <option value="familia">Familiar o amigo</option>
+                </select>
+              </label>
+            </div>
+            <label class="field"><span>Para qué es la plata</span>
+              <select name="destino">
+                <option value="otro">No especificado / otro</option>
+                <option value="consumo">Consumo</option>
+                <option value="emergencia">Emergencia</option>
+                <option value="negocio">Negocio / emprendimiento</option>
+                <option value="deudas">Pagar otras deudas</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" name="garante"><span>Tiene garante con ingresos demostrables</span></label>
+            <label class="check"><input type="checkbox" name="pagare"><span>Firma contrato de mutuo y pagaré</span></label>
+          </fieldset>
+
+          <button type="button" id="btn-limpiar" class="btn ghost">Limpiar formulario</button>
+        </form>
+
+        <div class="col-result" id="resultado">
+          <div id="bcra-card" class="card hidden"></div>
+          <div id="eval-out"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COBROS ================= -->
+    <section id="tab-cobros" class="panel">
+      <div id="cobros-stats" class="metrics"></div>
+      <div id="cobros-alertas"></div>
+      <div id="cobros-lista"></div>
+    </section>
+
+    <!-- ================= PRÉSTAMOS ================= -->
+    <section id="tab-prestamos" class="panel">
+      <div id="metricas" class="metrics"></div>
+      <div class="grid-2">
+        <div id="rendimiento" class="card"></div>
+        <div id="estres" class="card"></div>
+      </div>
+      <div class="toolbar">
+        <div id="calib" class="note"></div>
+        <div class="toolbar-actions">
+          <button class="btn small" id="btn-csv-prestamos">Exportar préstamos (CSV)</button>
+          <button class="btn small" id="btn-csv-pagos">Exportar pagos (CSV)</button>
+        </div>
+      </div>
+      <div id="lista-prestamos"></div>
+    </section>
+
+    <!-- ================= CLIENTES ================= -->
+    <section id="tab-clientes" class="panel">
+      <div id="monitoreo" class="card"></div>
+      <div id="lista-clientes"></div>
+    </section>
+
+    <!-- ================= AJUSTES ================= -->
+    <section id="tab-ajustes" class="panel">
+      <form id="form-ajustes" class="ajustes"></form>
+    </section>
+  </main>
+
+  <dialog id="dlg" class="dlg"><form method="dialog" id="dlg-form"></form></dialog>
+  <input type="file" id="file-restore" accept="application/json,.json" class="hidden">
+  <div id="toast" class="toast"></div>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

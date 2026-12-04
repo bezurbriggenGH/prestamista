@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrato de mutuo y pagaré</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e9e9e6; color: #111; font: 12pt/1.55 Georgia, "Times New Roman", serif; }
+    .bar { position: sticky; top: 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 24px; background: #111; color: #eee; font: 13px system-ui, sans-serif; z-index: 2; }
+    .bar .warn { color: #f0c36a; }
+    .bar button { background: #eee; color: #111; border: 0; border-radius: 6px; padding: 7px 14px; font: inherit; cursor: pointer; }
+    .page { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 22mm 22mm 24mm; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    h1 { font-size: 15pt; text-align: center; letter-spacing: .06em; margin: 0 0 4mm; }
+    h2 { font-size: 12pt; text-align: center; margin: 0 0 8mm; font-weight: normal; letter-spacing: .04em; }
+    p { margin: 0 0 3.2mm; text-align: justify; }
+    .cl > b:first-child { font-variant: small-caps; letter-spacing: .03em; }
+    .draft { font: 10pt system-ui, sans-serif; color: #8a5a00; border: 1px solid #e5c37a; background: #fff8e6; padding: 6px 10px; margin-bottom: 8mm; border-radius: 4px; }
+    .firmas { display: grid; grid-template-columns: repeat(auto-fit, minmax(48mm, 1fr)); gap: 12mm; margin-top: 22mm; }
+    .firma { border-top: 1px solid #111; padding-top: 2mm; font-size: 10pt; }
+    .firma div { margin-bottom: 1mm; }
+    table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 4mm; }
+    th, td { border-bottom: 1px solid #bbb; padding: 4px 6px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { font-weight: normal; color: #555; border-bottom: 1px solid #111; }
+    .pagare { border: 1.5px solid #111; padding: 10mm 12mm; margin-top: 6mm; }
+    .pagare .top { display: flex; justify-content: space-between; font-size: 11pt; margin-bottom: 8mm; }
+    .pagare .monto { font-size: 14pt; font-weight: bold; }
+    .blank { display: inline-block; min-width: 50mm; border-bottom: 1px dotted #555; }
+    .err { font: 15px system-ui, sans-serif; padding: 40px; text-align: center; }
+    @media print {
+      body { background: #fff; }
+      .bar, .draft { display: none; }
+      .page { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; page-break-after: always; }
+      .page:last-child { page-break-after: auto; }
+      @page { size: A4; margin: 20mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span class="warn">Borrador: hacelo revisar por un abogado antes de usarlo.</span>
+    <button onclick="window.print()">Imprimir / guardar PDF</button>
+  </div>
+  <div id="doc"></div>
+  <script src="calc.js"></script>
+  <script src="documento.js"></script>
+</body>
+</html>
