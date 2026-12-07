@@ -2,6 +2,14 @@
 
 Herramienta local para evaluar solicitudes de préstamo, cobrar y llevar el registro de lo prestado.
 
+<p align="center"><img src="docs/capturas/evaluar.png" alt="Evaluación de una solicitud: veredicto, riesgo, tasa y factores" width="100%"></p>
+
+| Cobros | Préstamos |
+|---|---|
+| <img src="docs/capturas/cobros.png" alt="Cuotas vencidas y próximas con acceso a WhatsApp"> | <img src="docs/capturas/prestamos.png" alt="Métricas de la cartera, comparación con plazo fijo y prueba de estrés"> |
+
+<sub>Capturas con personas y préstamos inventados.</sub>
+
 ## Cómo abrirla
 Doble clic en `Iniciar.bat` (necesita Node.js). Se abre en http://localhost:5179.
 Para cerrarla, cerrá la ventana negra de la consola. Solo funciona desde esta computadora.
